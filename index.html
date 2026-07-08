@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Encuesta de Transformación Digital - CUBAGO³</title>
+    <style>
+        :root {
+            --primary-color: #478BF8;
+            --primary-hover: #3373DB;
+            --bg-color: #F4F7FC;
+            --card-bg: #FFFFFF;
+            --text-main: #2D3748;
+            --text-muted: #718096;
+            --border-color: #E2E8F0;
+            --border-focus: #478BF8;
+            --radius: 12px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .survey-container {
+            background-color: var(--card-bg);
+            max-width: 700px;
+            width: 100%;
+            border-radius: var(--radius);
+            box-shadow: 0 10px 30px rgba(71, 139, 248, 0.06);
+            padding: 40px;
+            border-top: 8px solid var(--primary-color);
+        }
+
+        .logo-container {
+            text-align: center;
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .logo-svg {
+            width: 210px;
+            height: auto;
+        }
+
+        .survey-header h1 {
+            font-size: 24px;
+            font-weight: 700;
+            color: #1A202C;
+            margin-bottom: 12px;
+            text-align: center;
+        }
+
+        .survey-description {
+            font-size: 14.5px;
+            color: var(--text-muted);
+            margin-bottom: 35px;
+            text-align: justify;
+            background-color: #F8FAFC;
+            padding: 18px;
+            border-radius: 8px;
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .form-group {
+            margin-bottom: 28px;
+        }
+
+        .form-label {
+            display: block;
+            font-weight: 600;
+            font-size: 15px;
+            margin-bottom: 10px;
+            color: #1A202C;
+        }
+
+        .form-select, .form-input, .form-textarea {
+            width: 100%;
+            padding: 12px 16px;
+            font-size: 14.5px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            background-color: #FFFFFF;
+            color: var(--text-main);
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .form-select:focus, .form-input:focus, .form-textarea:focus {
+            border-color: var(--border-focus);
+            box-shadow: 0 0 0 3px rgba(71, 139, 248, 0.15);
+        }
+
+        .form-select:disabled {
+            background-color: #F7FAFC;
+            cursor: not-allowed;
+            color: var(--text-muted);
+        }
+
+        .geo-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        @media (max-width: 500px) {
+            .geo-grid {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+        }
+
+        .options-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 6px;
+        }
+
+        .option-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            cursor: pointer;
+            padding: 10px 14px;
+            border-radius: 8px;
+            border: 1px solid transparent;
+            transition: background-color 0.2s, border-color 0.2s;
+        }
+
+        .option-item:hover {
+            background-color: #F8FAFC;
+            border-color: var(--border-color);
+        }
+
+        .option-item input[type="radio"],
+        .option-item input[type="checkbox"] {
+            margin-top: 4px;
+            width: 17px;
+            height: 17px;
+            accent-color: var(--primary-color);
+            cursor: pointer;
+        }
+
+        .conditional-field {
+            margin-top: 10px;
+            margin-left: 30px;
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .conditional-field.active {
+            display: block;
+        }
+
+        .form-textarea {
+            resize: vertical;
+            min-height: 110px;
+        }
+
+        .char-count {
+            text-align: right;
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        .btn-submit {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            transition: background-color 0.2s, transform 0.1s;
+            margin-top: 10px;
+            box-shadow: 0 4px 12px rgba(71, 139, 248, 0.2);
+        }
+
+        .btn-submit:hover {
+            background-color: var(--primary-hover);
+        }
+
+        .btn-submit:active {
+            transform: scale(0.995);
+        }
+
+        .footer-thanks {
+            text-align: center;
+            margin-top: 35px;
+            font-weight: 600;
+            color: var(--primary-color);
+            font-size: 16px;
+            letter-spacing: 0.5px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="survey-container">
+        <div class="logo-container">
+            <img src="./logo_cubago.png" alt="CUBAGO³ Logo" class="logo-svg">
+        </div>
+
+        <div class="survey-header">
+            <h1>ENCUESTA DE TRANSFORMACIÓN DIGITAL</h1>
+            <p class="survey-description">
+                Esta encuesta tiene como objetivo principal identificar las necesidades de la población en cuanto a trámites y servicios, mejorar la calidad de los mismos y fortalecer la participación ciudadana en el proceso de transformación digital del país.
+            </p>
+        </div>
+
+        <form id="digitalSurvey" autocomplete="off">
+            
+            <div class="form-group">
+                <label class="form-label">Edad:</label>
+                <div class="options-stack">
+                    <label class="option-item"><input type="radio" name="edad" value="16-24" required> <span>16-24 años</span></label>
+                    <label class="option-item"><input type="radio" name="edad" value="25-34"> <span>25-34 años</span></label>
+                    <label class="option-item"><input type="radio" name="edad" value="35-44"> <span>35-44 años</span></label>
+                    <label class="option-item"><input type="radio" name="edad" value="45-54"> <span>45-54 años</span></label>
+                    <label class="option-item"><input type="radio" name="edad" value="55+"> <span>55 años o más</span></label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">¿Cuál es su género?</label>
+                <div class="options-stack">
+                    <label class="option-item"><input type="radio" name="genero" value="Mujer" required> <span>Mujer</span></label>
+                    <label class="option-item"><input type="radio" name="genero" value="Hombre"> <span>Hombre</span></label>
+                    <label class="option-item"><input type="radio" name="genero" value="No binario / otro"> <span>No binario / otro</span></label>
+                    <label class="option-item"><input type="radio" name="genero" value="Prefiero no responder"> <span>Prefiero no responder</span></label>
+                    <label class="option-item"><input type="radio" name="genero" value="autodescribirme" id="gender-trigger"> <span>Prefiero autodescribirme</span></label>
+                </div>
+                <div class="conditional-field" id="gender-conditional">
+                    <input type="text" class="form-input" id="gender-custom-input" placeholder="Escriba cómo se describe">
+                </div>
+            </div>
+
+            <div class="form-group geo-grid">
+                <div>
+                    <label class="form-label" for="provincia">Provincia:</label>
+                    <select class="form-select" id="provincia" name="provincia" required>
+                        <option value="" disabled selected>Seleccione provincia</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="form-label" for="municipio">Municipio:</label>
+                    <select class="form-select" id="municipio" name="municipio" disabled required>
+                        <option value="" disabled selected>Seleccione un municipio</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">¿Resides en una zona urbana o rural?</label>
+                <div class="options-stack">
+                    <label class="option-item"><input type="radio" name="zona" value="Urbana" required> <span>Urbana</span></label>
+                    <label class="option-item"><input type="radio" name="zona" value="Rural"> <span>Rural</span></label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">¿Posee alguna necesidad especial que afecta su realización de trámites? (Puedes seleccionar múltiples opciones)</label>
+                <div class="options-stack">
+                    <label class="option-item"><input type="checkbox" name="necesidad" value="No" id="necesidad-no"> <span>No</span></label>
+                    <label class="option-item"><input type="checkbox" name="necesidad" value="Movilidad"> <span>Movilidad</span></label>
+                    <label class="option-item"><input type="checkbox" name="necesidad" value="Visual"> <span>Visual</span></label>
+                    <label class="option-item"><input type="checkbox" name="necesidad" value="Cognitiva"> <span>Cognitiva</span></label>
+                    <label class="option-item"><input type="checkbox" name="necesidad" value="Otra" id="necesidad-trigger"> <span>Otra</span></label>
+                </div>
+                <div class="conditional-field" id="necesidad-conditional">
+                    <input type="text" class="form-input" id="necesidad-custom-input" placeholder="Especifique su necesidad especial">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">¿Cuál es la principal dificultad que has enfrentado al realizar un trámite o acceder a servicios públicos? (Puedes seleccionar múltiples opciones)</label>
+                <div class="options-stack">
+                    <label class="option-item"><input type="checkbox" name="dificultad" value="Falta de información"> <span>Falta de información clara o precisa.</span></label>
+                    <label class="option-item"><input type="checkbox" name="dificultad" value="Larga espera"> <span>Larga espera en colas y poca eficiencia en los tiempos de atención.</span></label>
+                    <label class="option-item"><input type="checkbox" name="dificultad" value="Complejidad"> <span>Complejidad en el proceso de solicitud.</span></label>
+                    <label class="option-item"><input type="checkbox" name="dificultad" value="Falta profesionalidad"> <span>Falta de profesionalidad por parte de los funcionarios.</span></label>
+                    <label class="option-item"><input type="checkbox" name="dificultad" value="Problemas técnicos"> <span>Problemas técnicos.</span></label>
+                    <label class="option-item"><input type="checkbox" name="dificultad" value="Falta trámites en línea"> <span>Falta de disponibilidad de trámites y servicios en línea.</span></label>
+                    <label class="option-item"><input type="checkbox" name="dificultad" value="Otros" id="dificultad-trigger"> <span>Otros</span></label>
+                </div>
+                <div class="conditional-field" id="dificultad-conditional">
+                    <input type="text" class="form-input" id="dificultad-custom-input" placeholder="Describa otra dificultad encontrada">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">¿Cómo valora sus capacidades para utilizar trámites y servicios digitales?</label>
+                <div class="options-stack">
+                    <label class="option-item"><input type="radio" name="capacidades" value="Desconozco" required> <span>Desconozco cómo hacerlo</span></label>
+                    <label class="option-item"><input type="radio" name="capacidades" value="Con dificultad"> <span>Lo hago con cierta dificultad y requiero asistencia</span></label>
+                    <label class="option-item"><input type="radio" name="capacidades" value="Independiente"> <span>Lo hago de forma independiente</span></label>
+                    <label class="option-item"><input type="radio" name="capacidades" value="Avanzado"> <span>Cuento con capacidades avanzadas / usuario experto</span></label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">¿Qué trámites y servicios serían importantes tener implementados en el entorno digital según su opinión?</label>
+                <div class="options-stack">
+                    <label class="option-item"><input type="checkbox" name="servicios_deseados" value="Licencias de conducción"> <span>Licencias de conducción</span></label>
+                    <label class="option-item"><input type="checkbox" name="servicios_deseados" value="Servicios bancarios"> <span>Servicios bancarios</span></label>
+                    <label class="option-item"><input type="checkbox" name="servicios_deseados" value="Servicios de vivienda"> <span>Servicios de vivienda</span></label>
+                    <label class="option-item"><input type="checkbox" name="servicios_deseados" value="Certifico fiscal"> <span>Solicitud de certifico fiscal</span></label>
+                    <label class="option-item"><input type="checkbox" name="servicios_deseados" value="Círculo infantil"> <span>Solicitud de círculo infantil</span></label>
+                </div>
+                <div style="margin-top: 12px;">
+                    <label class="form-label" style="font-size: 13.5px; font-weight: 500;" for="otros-tramites-text">¿Qué otros trámites sugeriría? (Máx. 250 caracteres)</label>
+                    <input type="text" class="form-input" id="otros-tramites-text" maxlength="250" placeholder="Escriba otros servicios aquí...">
+                    <div class="char-count" id="char-counter">0 / 250 caracteres</div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">¿Cómo podrían ser más accesibles los trámites digitales para todas las personas, especialmente aquellas con necesidades especiales o discapacidad? (Puedes seleccionar varias opciones)</label>
+                <div class="options-stack">
+                    <label class="option-item"><input type="checkbox" name="accesibilidad" value="Simplificar"> <span>Simplificar el uso de las plataformas digitales (más intuitivas y fáciles de navegar)</span></label>
+                    <label class="option-item"><input type="checkbox" name="accesibilidad" value="Reducir pasos"> <span>Reducir la cantidad de pasos o requisitos en los trámites en línea</span></label>
+                    <label class="option-item"><input type="checkbox" name="accesibilidad" value="Móviles"> <span>Mejorar el acceso desde dispositivos móviles</span></label>
+                    <label class="option-item"><input type="checkbox" name="accesibilidad" value="Baja conectividad"> <span>Ofrecer alternativas para personas con baja conectividad o sin internet estable</span></label>
+                    <label class="option-item"><input type="checkbox" name="accesibilidad" value="Opciones técnicas"> <span>Incorporar opciones de accesibilidad (lectores de pantalla, subtítulos, contraste visual, etc.)</span></label>
+                    <label class="option-item"><input type="checkbox" name="accesibilidad" value="Lenguaje claro"> <span>Utilizar lenguaje claro y fácil de entender en los formularios</span></label>
+                    <label class="option-item"><input type="checkbox" name="accesibilidad" value="Asistencia"> <span>Brindar asistencia en línea (chat, ayuda paso a paso, tutoriales)</span></label>
+                    <label class="option-item"><input type="checkbox" name="accesibilidad" value="Guardar"> <span>Permitir guardar y continuar los trámites en otro momento</span></label>
+                    <label class="option-item"><input type="checkbox" name="accesibilidad" value="Canales apoyo"> <span>Ofrecer canales de apoyo alternativos (teléfono o presencial para completar el trámite digital)</span></label>
+                    <label class="option-item"><input type="checkbox" name="accesibilidad" value="Errores técnicos"> <span>Reducir errores técnicos y mejorar el funcionamiento de las plataformas</span></label>
+                    <label class="option-item"><input type="checkbox" name="accesibilidad" value="No sabe"> <span>No sabe / Prefiere no responder</span></label>
+                    <label class="option-item"><input type="checkbox" name="accesibilidad" value="Otras" id="access-trigger"> <span>Otras</span></label>
+                </div>
+                <div class="conditional-field" id="access-conditional">
+                    <input type="text" class="form-input" id="access-custom-input" placeholder="Escriba otras medidas de accesibilidad">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="sugerencias">¿Qué mejoras o cambios sugerirías para facilitar el acceso a trámites y servicios públicos?</label>
+                <textarea class="form-textarea" id="sugerencias" name="sugerencias" placeholder="Escriba sus sugerencias de forma libre..."></textarea>
+            </div>
+
+            <button type="submit" class="btn-submit">Enviar Encuesta</button>
+        </form>
+
+        <div class="footer-thanks">¡Muchas gracias por su participación!</div>
+    </div>
+
+    <script>
+        // Datos de la División Político-Administrativa (DPA) de Cuba
+        const dpaCuba = {
+            "Pinar del Río": ["Consolación del Sur", "Guane", "La Palma", "Los Palacios", "Mantua", "Minas de Matahambre", "Pinar del Río", "San Juan y Martínez", "San Luis", "Sandino", "Viñales"],
+            "Artemisa": ["Alquízar", "Artemisa", "Bahía Honda", "Bauta", "Caimito", "Candelaria", "Guanajay", "Güira de Melena", "Mariel", "San Antonio de los Baños", "San Cristóbal"],
+            "La Habana": ["Arroyo Naranjo", "Boyeros", "Centro Habana", "Cerro", "Cotorro", "Diez de Octubre", "Guanabacoa", "La Habana del Este", "La Habana Vieja", "La Lisa", "Marianao", "Playa", "Plaza de la Revolución", "Regla", "San Miguel del Padrón"],
+            "Mayabeque": ["Batabanó", "Bejucal", "Güines", "Jaruco", "Madruga", "Melena del Sur", "Nueva Paz", "Quivicán", "San José de las Lajas", "San Nicolás", "Santa Cruz del Norte"],
+            "Matanzas": ["Calimete", "Cárdenas", "Ciénaga de Zapata", "Colón", "Jagüey Grande", "Jovellanos", "Limonar", "Los Arabos", "Martí", "Matanzas", "Pedro Betancourt", "Perico", "Unión de Reyes"],
+            "Villa Clara": ["Caibarién", "Camajuaní", "Cifuentes", "Corralillo", "Encrucijada", "Manicaragua", "Placetas", "Quemado de Güines", "Ranchuelo", "Remedios", "Sagua la Grande", "Santa Clara", "Santo Domingo"],
+            "Cienfuegos": ["Abreus", "Aguada de Pasajeros", "Cienfuegos", "Cruces", "Cumanayagua", "Lajas", "Palmira", "Rodas"],
+            "Sancti Spíritus": ["Cabaiguán", "Fomento", "Jatibonico", "La Sierpe", "Sancti Spíritus", "Taguasco", "Trinidad", "Yaguajay"],
+            "Ciego de Ávila": ["Baraguá", "Bolivia", "Chambas", "Ciego de Ávila", "Ciro Redondo", "Florencia", "Majagua", "Morón", "Primero de Enero", "Venezuela"],
+            "Camagüey": ["Camagüey", "Carlos Manuel de Céspedes", "Esmeralda", "Florida", "Guáimaro", "Jimaguayú", "Minas", "Najasa", "Nuevitas", "Santa Cruz del Sur", "Sibanicú", "Sierra de Cubitas", "Vertientes"],
+            "Las Tunas": ["Amancio", "Colombia", "Jesús Menéndez", "Jobabo", "Las Tunas", "Majibacoa", "Manatí", "Puerto Padre"],
+            "Holguín": ["Antilla", "Báguanos", "Banes", "Cacocum", "Calixto García", "Cueto", "Frank País", "Gibara", "Holguín", "Mayarí", "Moa", "Rafael Freyre", "Sagua de Tánamo", "Urbano Noris"],
+            "Granma": ["Bartolomé Masó", "Bayamo", "Buey Arriba", "Campechuela", "Cauto Cristo", "Guisa", "Jiguaní", "Manzanillo", "Media Luna", "Niquero", "Pilón", "Río Cauto", "Yara"],
+            "Santiago de Cuba": ["Contramaestre", "Guamá", "Julio Antonio Mella", "Palma Soriano", "San Luis", "Santiago de Cuba", "Segundo Frente", "Songo - La Maya", "Tercer Frente"],
+            "Guantánamo": ["Baracoa", "Caimanera", "El Salvador", "Guantánamo", "Imías", "Maisí", "Manuel Tames", "Niceto Pérez", "San Antonio del Sur", "Yateras"],
+            "Municipio Especial Isla de la Juventud": ["Isla de la Juventud"]
+        };
+
+        const provinciaSelect = document.getElementById('provincia');
+        const municipioSelect = document.getElementById('municipio');
+
+        // Poblar Provincias al inicio
+        Object.keys(dpaCuba).forEach(prov => {
+            const opt = document.createElement('option');
+            opt.value = prov;
+            opt.textContent = prov;
+            provinciaSelect.appendChild(opt);
+        });
+
+        // Escuchar el cambio en Provincia para habilitar y filtrar Municipios (CORREGIDO)
+        provinciaSelect.addEventListener('change', function() {
+            const municipios = dpaCuba[this.value] || [];
+            
+            // Reiniciar y limpiar select de municipios
+            municipioSelect.innerHTML = '<option value="" disabled selected>Seleccione municipio</option>';
+            
+            if (municipios.length > 0) {
+                municipioSelect.disabled = false;
+                municipios.forEach(mun => {
+                    const opt = document.createElement('option');
+                    opt.value = mun;
+                    opt.textContent = mun;
+                    municipioSelect.appendChild(opt);
+                });
+            } else {
+                municipioSelect.disabled = true;
+            }
+        });
+
+        // Lógica para Inputs Condicionales ("Otros / Autodescribirme")
+        function handleConditional(triggerId, containerId, inputId) {
+            const trigger = document.getElementById(triggerId);
+            const container = document.getElementById(containerId);
+            const input = document.getElementById(inputId);
+
+            if (trigger.type === 'radio') {
+                document.querySelectorAll(`input[name="${trigger.name}"]`).forEach(radio => {
+                    radio.addEventListener('change', () => {
+                        if (trigger.checked) {
+                            container.classList.add('active');
+                            input.required = true;
+                        } else {
+                            container.classList.remove('active');
+                            input.required = false;
+                            input.value = '';
+                        }
+                    });
+                });
+            } else if (trigger.type === 'checkbox') {
+                trigger.addEventListener('change', () => {
+                    if (trigger.checked) {
+                        container.classList.add('active');
+                        input.required = true;
+                    } else {
+                        container.classList.remove('active');
+                        input.required = false;
+                        input.value = '';
+                    }
+                });
+            }
+        }
+
+        // Vincular los campos condicionales
+        handleConditional('gender-trigger', 'gender-conditional', 'gender-custom-input');
+        handleConditional('necesidad-trigger', 'necesidad-conditional', 'necesidad-custom-input');
+        handleConditional('dificultad-trigger', 'dificultad-conditional', 'dificultad-custom-input');
+        handleConditional('access-trigger', 'access-conditional', 'access-custom-input');
+
+        // Comportamiento del Checkbox "No" en necesidades especiales (Desmarcar los demás)
+        const noSpecial = document.getElementById('necesidad-no');
+        const allSpecial = document.querySelectorAll('input[name="necesidad"]');
+        
+        noSpecial.addEventListener('change', function() {
+            if (this.checked) {
+                allSpecial.forEach(cb => {
+                    if (cb !== noSpecial) {
+                        cb.checked = false;
+                        cb.dispatchEvent(new Event('change')); 
+                    }
+                });
+            }
+        });
+        
+        allSpecial.forEach(cb => {
+            if (cb !== noSpecial) {
+                cb.addEventListener('change', function() {
+                    if (this.checked) noSpecial.checked = false;
+                });
+            }
+        });
+
+        // Contador de caracteres en tiempo real
+        const textarea8 = document.getElementById('otros-tramites-text');
+        const counter8 = document.getElementById('char-counter');
+        textarea8.addEventListener('input', function() {
+            counter8.textContent = `${this.value.length} / 250 caracteres`;
+        });
+
+        // Evento de Envío de Formulario
+        document.getElementById('digitalSurvey').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('¡Encuesta procesada con éxito! Los datos recopilados están listos para enviarse.');
+            console.log('Datos procesados correctamente.');
+        });
+    </script>
+</body>
+</html>
